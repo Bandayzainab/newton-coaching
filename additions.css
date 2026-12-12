@@ -1,0 +1,153 @@
+/* ===== 1. HEADER: always visible while scrolling ===== */
+/* If your header uses a different class, add it to this list (see instructions) */
+header,
+.navbar,
+#navbar,
+.header {
+  background: rgba(10, 25, 60, 0.97) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* Stops section titles from hiding under the header after clicking a menu link */
+section[id],
+div[id] {
+  scroll-margin-top: 90px;
+}
+
+/* ===== 2. BRANCHES SECTION ===== */
+.nb-branches {
+  padding: 80px 6%;
+  text-align: center;
+  background: #0a1939;
+  color: #fff;
+}
+.nb-branches h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: #d4a017;
+  margin-bottom: 14px;
+}
+.nb-branches p {
+  max-width: 560px;
+  margin: 0 auto 28px;
+  color: #c9d3e8;
+  line-height: 1.6;
+}
+
+.nb-btn {
+  display: inline-block;
+  background: #d4a017;
+  color: #0a1939;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.nb-btn:hover { background: #e6b422; transform: translateY(-2px); }
+.nb-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ===== 3. BRANCHES POPUP ===== */
+.nb-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 12, 30, 0.78);
+}
+.nb-modal.open { display: flex; }
+
+.nb-panel {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  color: #1c2640;
+  border-radius: 18px;
+  padding: 32px 28px 28px;
+  animation: nbIn 0.25s ease;
+}
+@keyframes nbIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nb-panel { animation: none; } }
+
+.nb-panel h3 { margin: 0 0 6px; font-size: 1.6rem; color: #0a1939; }
+.nb-sub { margin: 0 0 22px; color: #5b6784; }
+
+.nb-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef1f7;
+  color: #0a1939;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.nb-close:hover { background: #d4a017; }
+
+.nb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+.nb-card {
+  border: 1px solid #e1e6f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.nb-photo {
+  height: 190px;
+  background: linear-gradient(135deg, #0a1939, #1d3a78);
+}
+.nb-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.nb-body { padding: 18px 18px 20px; }
+.nb-body h4 { margin: 0 0 10px; font-size: 1.25rem; color: #0a1939; }
+.nb-body p { margin: 6px 0; font-size: 0.95rem; line-height: 1.5; }
+
+.nb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.nb-actions a {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: #0a1939;
+  color: #fff;
+}
+.nb-actions a.wa { background: #25d366; color: #fff; }
+.nb-actions a.map { background: #eef1f7; color: #0a1939; }
+.nb-actions a:hover { opacity: 0.88; }
+
+body.nb-lock { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .nb-panel { padding: 26px 16px 20px; }
+  .nb-photo { height: 160px; }
+}
